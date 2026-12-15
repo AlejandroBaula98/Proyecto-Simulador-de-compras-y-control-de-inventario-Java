@@ -1,30 +1,39 @@
 # Simulador de compras y control de inventario
 
-Aplicación académica de escritorio en Java Swing que simula el registro de compradores, la creación de carritos y la validación de existencias. El menú permite seguir el flujo desde el ingreso de cantidades hasta los informes de compras.
+Aplicación académica de escritorio desarrollada en Java Swing. Permite crear carritos para varios compradores, calcular el importe de cada compra y comprobar si el inventario cubre la demanda total.
 
 ## Cómo funciona
 
-| Módulo | Implementación |
-| --- | --- |
-| Acceso | `InicioDeSesion` abre el menú tras validar una de las cuentas de prueba incluidas en el código. |
-| Registro y carrito | `Registro` guarda usuarios, productos, precios y existencias en arreglos. Una matriz guarda la cantidad solicitada para cada combinación de usuario y producto. |
-| Totales y existencias | `ProcesoDespliegue` suma las unidades solicitadas por producto, compara el total con las existencias y calcula el gasto de cada usuario. |
-| Resumen e informes | `Visualizacion` muestra el detalle de cada carrito. `Informes` presenta resúmenes a partir de las cantidades y los totales almacenados. |
+| Etapa | Qué hace el sistema | Clase |
+| --- | --- | --- |
+| Inicio de sesión | Valida una cuenta de demostración y abre el menú principal. | `InicioDeSesion` |
+| Registro y carrito | Registra al comprador y almacena las cantidades que solicita de cada producto. | `Registro` |
+| Totales y existencias | Suma las cantidades solicitadas por producto entre todos los carritos, las compara con el inventario y calcula el importe de cada compra. | `ProcesoDespliegue` |
+| Resumen e informes | Muestra el detalle de los carritos y reúne las cantidades y los importes de la sesión. | `Visualizacion` e `Informes` |
 
-El estado del simulador se mantiene en memoria durante la sesión.
+## Cómo se representan los datos
+
+El catálogo, los precios y las existencias se guardan en arreglos. Los carritos se representan con una **matriz de cantidades**. Cada fila corresponde a un comprador y cada columna a un producto. Al sumar una columna, el programa obtiene la demanda total de ese producto. Al multiplicar las cantidades de una fila por sus respectivos precios, calcula el importe de la compra.
+
+Los datos se mantienen en memoria durante la sesión.
 
 ## Cómo ejecutarlo
 
-1. Instale Java 21 y use un equipo con interfaz gráfica.
-2. [Descargue el proyecto](https://raw.githubusercontent.com/AlejandroBaula98/Proyecto-Simulador-de-compras-y-control-de-inventario-Java/main/SimuladorDeCompras.rar), extraiga el archivo y abra una terminal en la carpeta `SimuladorDeCompras`.
+**Requisito:** Java 21 y un equipo con interfaz gráfica.
+
+1. [Descargue el proyecto](https://raw.githubusercontent.com/AlejandroBaula98/Proyecto-Simulador-de-compras-y-control-de-inventario-Java/main/SimuladorDeCompras.rar) y extraiga el archivo.
+2. Abra una terminal en la carpeta `SimuladorDeCompras`.
 3. Ejecute el siguiente comando.
 
    ```bash
    java -jar dist/SimuladordeComprasenL_nea.jar
    ```
 
-Para revisar o compilar el código, abra esa carpeta en Apache NetBeans con JDK 21. La clase principal es `InicioDeSesion`, en `src/InicioDeSesion.java`. El mismo archivo contiene las cuentas locales de demostración.
+Las cuentas de demostración están definidas en `src/InicioDeSesion.java`. Para revisar o compilar el código, abra la carpeta del proyecto en Apache NetBeans con JDK 21 y ejecute la clase `InicioDeSesion`.
 
 ## Recorrido de prueba
 
-Ingrese con una cuenta de demostración. En la opción **1**, registre un comprador ficticio y agregue un producto. Vuelva al menú principal, ejecute la opción **2** para calcular el total y validar las existencias, y abra la opción **3** para revisar el resumen del carrito.****
+1. Ingrese con una cuenta de demostración.
+2. En la opción **1**, registre dos compradores ficticios y agregue un mismo producto a ambos carritos.
+3. Vuelva al menú principal y seleccione la opción **2**. Compruebe que el programa compara la cantidad combinada con las existencias y calcula el importe de cada carrito cuando hay stock suficiente.
+4. Abra la opción **3** para consultar el resumen de compra o la opción **4** para revisar los informes.
