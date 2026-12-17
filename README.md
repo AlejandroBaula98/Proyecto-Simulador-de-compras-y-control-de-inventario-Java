@@ -1,39 +1,115 @@
-# Simulador de compras y control de inventario
+# 🛒 Shopping Cart and Inventory Simulator
 
-Aplicación académica de escritorio desarrollada en Java Swing. Permite crear carritos para varios compradores, calcular el importe de cada compra y comprobar si el inventario cubre la demanda total.
+An academic Java Swing desktop application that simulates shopping carts and inventory validation for multiple customers. The project uses arrays and two-dimensional matrices to manage a product catalog, calculate purchase totals, and generate session-based reports.
 
-## Cómo funciona
+## 🛠️ Technologies and Concepts
 
-| Etapa | Qué hace el sistema | Clase |
-| --- | --- | --- |
-| Inicio de sesión | Valida una cuenta de demostración y abre el menú principal. | `InicioDeSesion` |
-| Registro y carrito | Registra al comprador y almacena las cantidades que solicita de cada producto. | `Registro` |
-| Totales y existencias | Suma las cantidades solicitadas por producto entre todos los carritos, las compara con el inventario y calcula el importe de cada compra. | `ProcesoDespliegue` |
-| Resumen e informes | Muestra el detalle de los carritos y reúne las cantidades y los importes de la sesión. | `Visualizacion` e `Informes` |
+- Java 21
+- Java Swing (JOptionPane)
+- Apache NetBeans
+- Object-Oriented Programming
+- Arrays and Two-Dimensional Matrices
+- Input Validation
+- Inventory Aggregation and Reporting
 
-## Cómo se representan los datos
+## System Functionality
 
-El catálogo, los precios y las existencias se guardan en arreglos. Los carritos se representan con una **matriz de cantidades**. Cada fila corresponde a un comprador y cada columna a un producto. Al sumar una columna, el programa obtiene la demanda total de ese producto. Al multiplicar las cantidades de una fila por sus respectivos precios, calcula el importe de la compra.
+| Module | Description | Implementation |
+|---|---|---|
+| Demo Login | Validates predefined demonstration accounts and limits login attempts. | `InicioDeSesion` |
+| Customer Registration and Shopping Cart | Registers customers and records selected product quantities. | `Registro` |
+| Purchase Totals and Stock Validation | Aggregates demand across all carts, validates available stock, and calculates purchase totals. | `ProcesoDespliegue` |
+| Purchase Summary | Displays each customer's selected products and calculated spending. | `Visualizacion` |
+| Reports | Displays spending by customer and identifies the most purchased products. | `Informes` |
 
-Los datos se mantienen en memoria durante la sesión.
+## Data Structures
 
-## Cómo ejecutarlo
+The application uses arrays to store products, prices, initial stock quantities, customer names, and purchase totals.
 
-**Requisito:** Java 21 y un equipo con interfaz gráfica.
+A 5 × 10 integer matrix stores quantities across five customer slots and ten products. Each row represents a customer and each column represents a product.
 
-1. [Descargue el proyecto](https://raw.githubusercontent.com/AlejandroBaula98/Proyecto-Simulador-de-compras-y-control-de-inventario-Java/main/SimuladorDeCompras.rar) y extraiga el archivo.
-2. Abra una terminal en la carpeta `SimuladorDeCompras`.
-3. Ejecute el siguiente comando.
+Column totals represent aggregate demand for stock validation. Each customer's purchase total is calculated by multiplying the quantities in their row by the corresponding product prices.
 
-   ```bash
-   java -jar dist/SimuladordeComprasenL_nea.jar
-   ```
+Prices are represented in Costa Rican colones (CRC), and data is stored in memory during each session.
 
-Las cuentas de demostración están definidas en `src/InicioDeSesion.java`. Para revisar o compilar el código, abra la carpeta del proyecto en Apache NetBeans con JDK 21 y ejecute la clase `InicioDeSesion`.
+## Repository Structure
 
-## Recorrido de prueba
+```text
+Shopping-Cart-and-Inventory-Simulator/
+├── src/
+│   ├── InicioDeSesion.java
+│   ├── Registro.java
+│   ├── ProcesoDespliegue.java
+│   ├── Visualizacion.java
+│   └── Informes.java
+├── nbproject/
+├── dist/
+│   └── SimuladordeComprasenL_nea.jar
+├── build.xml
+├── .gitignore
+└── README.md
+```
 
-1. Ingrese con una cuenta de demostración.
-2. En la opción **1**, registre dos compradores ficticios y agregue un mismo producto a ambos carritos.
-3. Vuelva al menú principal y seleccione la opción **2**. Compruebe que el programa compara la cantidad combinada con las existencias y calcula el importe de cada carrito cuando hay stock suficiente.
-4. Abra la opción **3** para consultar el resumen de compra o la opción **4** para revisar los informes.
+## 🚀 Installation and Execution
+
+### Requirements
+
+- Java 21 or later
+- A desktop environment with graphical support
+- Apache NetBeans (optional, for development)
+
+### Run the Executable
+
+1. Download the repository using Code > Download ZIP.
+2. Extract the ZIP file.
+3. Open a terminal in the extracted project folder.
+4. Run:
+
+```bash
+java -jar dist/SimuladordeComprasenL_nea.jar
+```
+
+The original application interface is in Spanish.
+
+### Demo Login
+
+Use the following local demonstration account:
+
+- Username: `admin`
+- Password: `123`
+
+These hardcoded credentials are for the academic simulation only, not production authentication.
+
+### Run from Source
+
+Open the repository folder in Apache NetBeans with JDK 21 and run the project. The entry point is `InicioDeSesion.java`.
+
+## Example Workflow
+
+1. Log in using the demo account.
+2. Register two fictional customers and add products to their carts.
+3. Select the totals and stock validation option.
+4. Review the combined demand, remaining stock, and purchase totals.
+5. View the purchase summary or generate spending and product reports.
+
+## Limitations
+
+- The catalog contains ten predefined products, and the matrix has five customer slots. Do not register additional customers after the fifth.
+- Data is session-based; no database or persistent inventory is implemented.
+- Stock validation and purchase totals are calculated in a separate menu option. Recalculate totals after changing carts.
+- Authentication is for demonstration purposes only.
+- This project simulates purchasing; it does not process real payments.
+
+## Skills Demonstrated
+
+- Java desktop application development
+- Object-oriented programming
+- Array and matrix manipulation
+- Input validation
+- Purchase calculations
+- Inventory validation
+- Report generation
+
+## Project Context
+
+Developed as an academic project to demonstrate foundational Java programming, data structures, and the implementation of a graphical purchasing simulation.
